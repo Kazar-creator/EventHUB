@@ -1,0 +1,7 @@
+# Ignore sensitive database and environment configs
+.env
+config.local.php
+
+# Ignore OS-specific system files
+.DS_Store
+Thumbs.db
