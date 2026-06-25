@@ -1,2 +1,18 @@
 # EventHUB
-A web application that keeps track of events. Normal users can partecipate to events or nullify that partecipation. Thr spots of each event has limited number of people so once reached the limit, you can subscribe anymore. There's a home page with all the events and a page where there are only the user's events.
+
+A PHP-based web application for event management and user registration.
+
+## Prerequisites
+* PHP 8.x
+* MySQL Database
+* Apache Server (XAMPP / MAMP)
+
+## Database Setup
+1. Open phpMyAdmin or your MySQL terminal.
+2. Create a new database named `eventhub`.
+3. Import the structure from the `schema.sql` file.
+
+## How to Run Locally
+1. Clone this repository into your local server root (e.g., `htdocs`).
+2. Update database credentials in `DbConnector.php`.
+3. Open `http://localhost/EventHUB/index.php` in your browser.
