@@ -1,0 +1,100 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-wrapper {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.auth-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 380px;
+    color: #e8e8e8;
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin: 6px 0 28px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    transition: border 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #e94560;
+}
+
+.input::placeholder { color: rgba(255,255,255,0.35); }
+
+.error {
+    display: block;
+    font-size: 12px;
+    color: #ff6b6b;
+    margin-top: 4px;
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background: #c73652; }
+
+.switch-link {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 20px;
+}
+
+.switch-link a { color: #e94560; text-decoration: none; }
+.switch-link a:hover { text-decoration: underline; }

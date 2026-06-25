@@ -1,0 +1,304 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* ── Topbar ────────────────────────────────────────────── */
+.topbar {
+    background: #16213e;
+    border-bottom: 1px solid rgba(233,69,96,0.3);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.role-badge {
+    background: #e94560;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.username-badge {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+}
+
+.btn-nav {
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.07);
+    color: #e0e0e0;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-nav:hover { background: rgba(255,255,255,0.14); }
+
+.btn-nav.btn-create {
+    background: #e94560;
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-nav.btn-create:hover { background: #c73652; }
+
+.btn-logout {
+    padding: 5px 14px;
+    background: rgba(233,69,96,0.2);
+    color: #e94560;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    border: 1px solid rgba(233,69,96,0.4);
+    transition: background 0.2s;
+}
+
+.btn-logout:hover { background: rgba(233,69,96,0.35); }
+
+/* ── Layout ────────────────────────────────────────────── */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+}
+
+.page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.empty {
+    color: rgba(255,255,255,0.4);
+    font-size: 15px;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.empty a { color: #e94560; }
+
+/* ── Event grid ────────────────────────────────────────── */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.event-card {
+    background: #1a1a2e;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+.event-card.past {
+    opacity: 0.55;
+}
+
+.event-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.event-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+}
+
+/* badges */
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.badge-open   { background: rgba(39,174,96,0.2);  color: #2ecc71; border: 1px solid #2ecc71; }
+.badge-full   { background: rgba(231,76,60,0.2);  color: #e74c3c; border: 1px solid #e74c3c; }
+.badge-past   { background: rgba(127,140,141,0.2);color: #95a5a6; border: 1px solid #95a5a6; }
+.badge-joined { background: rgba(52,152,219,0.2); color: #3498db; border: 1px solid #3498db; }
+
+.event-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+}
+
+.event-meta {
+    list-style: none;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* action buttons */
+.btn-join, .btn-leave, .btn-edit, .btn-delete {
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.15s;
+    display: inline-block;
+}
+
+.btn-join   { background: #2ecc71; color: #fff; }
+.btn-leave  { background: #e67e22; color: #fff; }
+.btn-edit   { background: #3498db; color: #fff; }
+.btn-delete { background: #e74c3c; color: #fff; }
+
+.btn-join:hover, .btn-leave:hover,
+.btn-edit:hover, .btn-delete:hover { opacity: 0.82; }
+
+/* ── Form card ─────────────────────────────────────────── */
+.form-card {
+    background: #1a1a2e;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 32px;
+    max-width: 600px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+}
+
+.input {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    transition: border 0.2s;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #e94560;
+}
+
+.input::placeholder { color: rgba(255,255,255,0.25); }
+
+.textarea { resize: vertical; min-height: 100px; font-family: inherit; }
+
+.btn-primary {
+    padding: 11px 28px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background: #c73652; }
+
+.alert-error {
+    background: rgba(231,76,60,0.15);
+    border: 1px solid #e74c3c;
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ── Pagination ────────────────────────────────────────── */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.page-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.page-btn:hover { background: #e94560; color: #fff; border-color: #e94560; }
+
+.page-active {
+    background: #e94560;
+    color: #fff;
+    border-color: #e94560;
+    cursor: default;
+    font-weight: 700;
+}
